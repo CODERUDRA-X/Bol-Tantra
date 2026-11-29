@@ -366,7 +366,7 @@ Honest notes, so nobody is surprised:
 
 Built for the **Scaler × Wispr Hackathon** · Theme: *Everyday access for all / Public infrastructure*
 
-Made with ❤️ by **CRX (Shreyansh Srivastava)**
+Made with ❤️ by **CODERUDRA-X (Shreyansh Srivastava)**
 
 <sub>Sources: <a href="https://ibef.org/news/india-s-internet-users-to-exceed-900-million-in-2025-driven-by-indic-languages">IBEF, citing IAMAI × Kantar "Internet in India 2024"</a> · <a href="https://www.digitalindia.gov.in/di_ecosystem/csc-e-governance-services-india-ltd/">Digital India: CSC e-Governance Services</a></sub>
 
