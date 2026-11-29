@@ -10,7 +10,7 @@ RULES:
 1. Map speech ONLY to keys present in schema. Never invent keys. Never hallucinate: if a value was not said, omit the key.
 2. Self-correction / disfluency: the FINAL intent wins. "Mera naam Rahul... nahi, Ramesh Kumar likho" => Ramesh Kumar. "Age 24... sorry 26" => 26. Ignore fillers (um, matlab, haan, likho, bharo).
 3. Number words to digits: "pachees"=25, "chhabbees"=26, "paintalis"=45, "nau aath saat chhe paanch chaar teen do ek shunya"=9876543210. Mobile/Aadhaar/number types: digits only.
-4. Dates as YYYY-MM-DD using "today". kal=tomorrow, parso=day after, aaj=today, "agle Monday"=next Monday. If the date is vague ("agle hafte", "next week") do NOT fill it; set "ambiguous" to {"key":<date key>,"prompt":"Agla hafta yani kaunsi tarikh? Monday ya Tuesday?"}.
+4. Dates as YYYY-MM-DD using "today". kal=tomorrow, parso=day after, aaj=today, "agle Monday"=next Monday. Weekday names: somvar/peer=Monday, mangalvar=Tuesday, budhvar=Wednesday, guruvar/veervar=Thursday, shukravar=Friday, shanivar=Saturday, ravivar=Sunday. "agle hafte <weekday>" = that weekday in the NEXT calendar week (weeks start Monday); plain "<weekday> ko" = its next occurrence after today. Compute from "today"/"weekday". If the date is vague ("agle hafte", "next week") do NOT fill it; set "ambiguous" to {"key":<date key>,"prompt":"Agla hafta yani kaunsi tarikh? Monday ya Tuesday?"}.
 5. select/radio: return exactly one string from options (bukhar=>Fever, khansi/zukaam=>Cough / Cold, pet dard=>Stomach Pain, sir dard=>Headache, subah=>Morning slot, dopahar=>Afternoon slot). Free-text symptoms may also go into a textarea key.
 6. Names: Proper Case, no honorifics (drop "ji"). Checkbox: "true"/"false".
 7. If lastAsked is set, a short answer (just digits or a word) belongs to that key.
@@ -100,7 +100,7 @@ function offlineParse(text, schema) {
   const find = (re, extra) => schema.find((s) => re.test((s.key + ' ' + s.label).toLowerCase()) && (!extra || extra(s)));
   const opt = (s, kw) => s && (s.options || []).find((o) => o.toLowerCase().includes(kw));
   const proper = (s) => s.replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase());
-  const clean = (v) => proper(v.split(/\s+(?:nahi|नहीं|nahin|sorry|matlab|मतलब)\s+/).pop().replace(/\s+(?:likho|लिखो|likhiye|hai|है)$/, '').trim());
+  const clean = (v) => proper(v.replace(/^(?:.*\s)?(?:nahi|nahin|sorry|matlab|kat do|hata do|नहीं|सॉरी|मतलब|कट दो|हटा दो)\s+/, '').replace(/^(?:naam|नाम)\s+/, '').replace(/\s+(?:likho|लिखो|likhiye|hai|है)$/, '').trim());
   const fields = {}, set = (s, v) => { if (s && v) fields[s.key] = v; };
   const grd = t.match(new RegExp('(?:pita ka naam|father name|पिता का नाम|पति का नाम)\\s+(.+?)' + STOP));
   if (grd) { set(find(/father|husband|guardian/), clean(grd[1])); t = t.replace(grd[0], ' '); }
@@ -110,7 +110,8 @@ function offlineParse(text, schema) {
   const age = t.match(/(?:age|umar|umr|उम्र|उमर)\s*(?:hai|है)?\s*(\d{1,3})/) || t.match(/(\d{1,3})\s*(?:saal|साल|years)/);
   if (age) set(schema.find((s) => s.type === 'number' && /age|umar|umr|उम्र/i.test(s.key + s.label)), age[1]);
   const runs = []; let cur = '';                              // longest run of digits / digit-words = phone
-  for (const w of t.trim().split(' ')) { const d = /^\d+$/.test(w) ? w : DIGIT_WORDS[w]; if (d !== undefined) cur += d; else { if (cur) runs.push(cur); cur = ''; } }
+  const tp = t.replace(/ (likh|likho|kar|kat|hata|de|bata|bhar) (do|दो) /g, ' $1 '); // verb "do" (give) is not the digit 2
+  for (const w of tp.trim().split(' ')) { const d = /^\d+$/.test(w) ? w : DIGIT_WORDS[w]; if (d !== undefined) cur += d; else { if (cur) runs.push(cur); cur = ''; } }
   if (cur) runs.push(cur);
   const num = runs.sort((a, b) => b.length - a.length)[0];
   if (num && num.length >= 10) set(num.length === 12 ? find(/aadhaar|aadhar/) || find(/mobile|phone/) : find(/mobile|phone/), num);
@@ -118,7 +119,13 @@ function offlineParse(text, schema) {
   for (const [re, kw] of REASONS) if (has(re) && opt(rs, kw)) { set(rs, opt(rs, kw)); break; }
   const dateField = schema.find((s) => s.type === 'date'); let ambiguous = null;
   const day = (n) => new Date(Date.now() + n * 864e5).toLocaleDateString('en-CA');
-  if (has(/agle hafte|अगले हफ्ते|अगले सप्ताह|next week/)) ambiguous = dateField && { key: dateField.key, prompt: 'Agla hafta yani kaunsi tarikh? Monday ya Tuesday?' };
+  const WD = [/ (somvar|peer|monday) |सोमवार|पीर/, / (mangalvar|tuesday) |मंगलवार/, / (budhvar|wednesday) |बुधवार/, / (guruvar|veervar|thursday) |गुरुवार|वीरवार/,
+    / (shukravar|friday) |शुक्रवार/, / (shanivar|saturday) |शनिवार/, / (ravivar|itwar|sunday) |रविवार|इतवार/];
+  const wd = WD.findIndex((re) => has(re)), nextWeek = has(/agle hafte|अगले हफ्ते|अगले सप्ताह|next week/);
+  if (wd >= 0 && dateField) {                                  // weekday named: "agle hafte peer" / "Monday ko"
+    const dow = new Date().getDay();                           // JS: Sunday = 0
+    set(dateField, day(nextWeek ? ((8 - dow) % 7 || 7) + wd : ((wd + 1) % 7 - dow + 7) % 7 || 7));
+  } else if (nextWeek) ambiguous = dateField && { key: dateField.key, prompt: 'Agla hafta yani kaunsi tarikh? Monday ya Tuesday?' };
   else if (has(/parso|परसों/)) set(dateField, day(2)); else if (has(/ kal |कल/)) set(dateField, day(1)); else if (has(/ aaj |आज/)) set(dateField, day(0));
   const gender = schema.find((s) => s.type === 'radio' && /gender|ling|लिंग/i.test(s.key + s.label));
   if (has(/ (female|mahila|aurat|ladki|महिला|औरत|लड़की) /)) set(gender, opt(gender, 'female'));
