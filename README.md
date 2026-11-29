@@ -24,7 +24,7 @@ Speak naturally. Correct yourself mid-sentence. Hear it read back. Done.
 
 <br/>
 
-<img src="assets/visuals/voice-to-form.svg" alt="Animated demo: a Hinglish sentence with a self-correction becomes a filled OPD form" width="100%" />
+<img src="assets/visuals/voice-to-form (2).svg" alt="Animated demo: a Hinglish sentence with a self-correction becomes a filled OPD form" width="100%" />
 
 </div>
 
