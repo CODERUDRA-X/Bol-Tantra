@@ -1,3 +1,8 @@
+
+<p align="center">
+  <img src="assets/Bol-Tantra Orange Soundwave Logo.png" alt="Bol-Tantra Logo" width="200" />
+</p>
+
 # 🎙️ Bol-Tantra — "Boliye, form bhar jayega"
 
 Voice-first Chrome extension (MV3) that turns any complex web form into a Hinglish conversation.
