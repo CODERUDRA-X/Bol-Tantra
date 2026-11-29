@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" font-family="Montserrat,'Segoe UI',Inter,Roboto,'Noto Sans Devanagari',Arial,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26324F"/><stop offset="1" stop-color="#18223A"/></linearGradient>
+<linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A18"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="og2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9933"/><stop offset="1" stop-color="#FF7A18"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF9933"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22C55E"/></marker>
+
+</defs>
+<style>
+.flow{stroke-dasharray:8 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.pulse{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.07)}}
+
+</style>
+<rect width="1200" height="470" rx="22" fill="url(#bg)"/>
+<text x="600" y="46" font-size="28" fill="#F8FAFC" font-weight="800" text-anchor="middle" >One tap. A real conversation.</text>
+<rect x="43.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="61.0" cy="148" r="12" fill="#FF9933"/><text x="61.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >1</text>
+<g transform="translate(114.0 178) scale(.62)" ><rect x="-22" y="-4.0" width="6" height="8" rx="3" fill="#FF9933"/><rect x="-12" y="-9.0" width="6" height="18" rx="3" fill="#FF9933"/><rect x="-2" y="-15.0" width="6" height="30" rx="3" fill="#FF9933"/><rect x="8" y="-9.0" width="6" height="18" rx="3" fill="#FF9933"/><rect x="18" y="-4.0" width="6" height="8" rx="3" fill="#FF9933"/></g>
+<text x="114.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">LISTEN</text>
+<text x="114.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >Web Speech</text>
+<text x="114.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >2 s silence cut-off</text>
+<path class="flow" d="M187.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="205.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="223.0" cy="148" r="12" fill="#FF9933"/><text x="223.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >2</text>
+<g transform="translate(276.0 178) scale(.62)" ><path d="M-22 0q4 -14 8 0t8 0t8 0t8 0" fill="none" stroke="#FF9933" stroke-width="3.5" stroke-linecap="round"/><path d="M-20 12l40 -24" stroke="#E11D48" stroke-width="3.5" stroke-linecap="round"/></g>
+<text x="276.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">GATE</text>
+<text x="276.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >confidence &gt;= 0.6</text>
+<text x="276.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >else ask again</text>
+<path class="flow" d="M349.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="367.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="385.0" cy="148" r="12" fill="#FF9933"/><text x="385.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >3</text>
+<g transform="translate(438.0 178) scale(.62)" ><path d="M0 -24C3 -8 8 -3 24 0C8 3 3 8 0 24C-3 8 -8 3 -24 0C-8 -3 -3 -8 0 -24Z" fill="#FF9933"/><circle cx="15" cy="-15" r="3.5" fill="#FF9933"/></g>
+<text x="438.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">THINK</text>
+<text x="438.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >Gemini / offline</text>
+<text x="438.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >validated JSON</text>
+<path class="flow" d="M511.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="529.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="547.0" cy="148" r="12" fill="#FF9933"/><text x="547.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >4</text>
+<g transform="translate(600.0 178) scale(.62)" ><path d="M-12 -20L-12 16L-3 8L4 22L10 19L3 6L15 6Z" fill="#FF9933"/></g>
+<text x="600.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">FILL</text>
+<text x="600.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >native setters</text>
+<text x="600.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >strict validation</text>
+<path class="flow" d="M673.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="691.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="709.0" cy="148" r="12" fill="#FF9933"/><text x="709.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >5</text>
+<g transform="translate(762.0 178) scale(.62)" ><rect x="-20" y="-16" width="40" height="36" rx="6" fill="none" stroke="#FF9933" stroke-width="3.5"/><path d="M-20 -5h40M-10 -24v10M10 -24v10" stroke="#FF9933" stroke-width="3.5" stroke-linecap="round"/><circle cx="-8" cy="8" r="3" fill="#FF9933"/><circle cx="6" cy="8" r="3" fill="#FF9933"/></g>
+<text x="762.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">CHECKS</text>
+<text x="762.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >vague date?</text>
+<text x="762.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >required missing?</text>
+<path class="flow" d="M835.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="853.0" y="130" width="142" height="130" rx="16" fill="#2C3A56" stroke="#FF9933" stroke-width="2" filter="url(#sh)"/>
+<circle cx="871.0" cy="148" r="12" fill="#FF9933"/><text x="871.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >6</text>
+<g transform="translate(924.0 178) scale(.62)" ><path d="M-20 -7h9l12 -10v34l-12 -10h-9z" fill="#FF9933"/><path d="M8 -9q8 9 0 18M14 -15q14 15 0 30" fill="none" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round"/></g>
+<text x="924.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">READ-BACK</text>
+<text x="924.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >digits, one by one</text>
+<text x="924.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >confetti on complete</text>
+<path class="flow" d="M997.0 195.0h14" stroke="#FF9933" stroke-width="3" fill="none" marker-end="url(#ah)"/>
+<rect x="1015.0" y="130" width="142" height="130" rx="16" fill="#14532d" stroke="#22C55E" stroke-width="2" filter="url(#sh)"/>
+<circle cx="1033.0" cy="148" r="12" fill="#22C55E"/><text x="1033.0" y="153" font-size="13.5" fill="#18223A" font-weight="800" text-anchor="middle" >7</text>
+<g transform="translate(1086.0 178) scale(.62)" ><path d="M-12 0l8 9l16 -18" fill="none" stroke="#22C55E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1086.0" y="216" font-size="15" fill="#F8FAFC" font-weight="800" text-anchor="middle" letter-spacing="1.5">SUBMIT</text>
+<text x="1086.0" y="236" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >say "sahi hai"</text>
+<text x="1086.0" y="252" font-size="11.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >only if complete</text>
+<path d="M276.0 260V330" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M600.0 260V330" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path d="M762.0 260V330" stroke="#E11D48" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path class="flow" d="M762.0 330H114.0V264" stroke="#E11D48" stroke-width="2.5" fill="none" marker-end="url(#ah)" style="stroke:#E11D48"/>
+<rect x="134.0" y="316" width="608.0" height="28" rx="14" fill="#4c1d2b" stroke="#E11D48" stroke-width="1.4" />
+<text x="438.0" y="336" font-size="14" fill="#FFD1DA" font-weight="600" text-anchor="middle" >fails? ask again in Hinglish, loop back to LISTEN  (max 8 turns)</text>
+<text x="276.0" y="284" font-size="12" fill="#FFD1DA" font-weight="600" text-anchor="middle" >too noisy</text>
+<text x="600.0" y="284" font-size="12" fill="#FFD1DA" font-weight="600" text-anchor="middle" >bad value</text>
+<text x="762.0" y="284" font-size="12" fill="#FFD1DA" font-weight="600" text-anchor="middle" >vague / missing</text>
+<path d="M924.0 130V100H438.0" stroke="#FF9933" stroke-width="2.5" fill="none" stroke-dasharray="6 5"/>
+<path class="flow" d="M438.0 100V127" stroke="#FF9933" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+<rect x="531.0" y="86" width="300" height="28" rx="14" fill="#1b2640" stroke="#FF9933" stroke-width="1.4" />
+<text x="681.0" y="105" font-size="14" fill="#FFD9A8" font-weight="600" text-anchor="middle" >anything but "sahi hai" = a correction</text>
+<rect x="40" y="400" width="1120" height="50" rx="14" fill="#1b2640" stroke="rgba(255,255,255,.1)" stroke-width="1.5" />
+<text x="64" y="431" font-size="15" fill="#A9B7D0" font-weight="500" text-anchor="start" >lastAsked: a bare answer like "pachees" lands in the field we just asked for.   Never submits while a required field is empty.</text>
+</svg>

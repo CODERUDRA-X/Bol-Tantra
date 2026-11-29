@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 740" width="1200" height="740" role="img" font-family="Montserrat,'Segoe UI',Inter,Roboto,'Noto Sans Devanagari',Arial,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26324F"/><stop offset="1" stop-color="#18223A"/></linearGradient>
+<linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A18"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="og2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9933"/><stop offset="1" stop-color="#FF7A18"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF9933"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22C55E"/></marker>
+
+</defs>
+<style>
+.flow{stroke-dasharray:8 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.pulse{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.07)}}
+
+</style>
+<rect width="1200" height="740" rx="22" fill="url(#bg)"/>
+<rect x="30" y="60" width="740" height="650" rx="20" fill="rgba(255,255,255,.03)" stroke="#FF9933" stroke-width="2" stroke-dasharray="10 7"/><text x="50" y="90" font-size="14.5" fill="#FF9933" font-weight="800" text-anchor="start" letter-spacing="1.5">BROWSER TAB  ·  any website with a form</text>
+<rect x="52" y="110" width="230" height="255" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" /><text x="68" y="138" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="start" >Page DOM</text>
+<text x="68" y="158" font-size="12" fill="#A9B7D0" font-weight="500" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >&lt;input&gt; &lt;select&gt; &lt;textarea&gt;</text>
+<text x="68" y="186" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >radio groups · checkboxes</text>
+<text x="68" y="214" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >open shadow roots</text>
+<text x="68" y="242" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >React / Angular / Vue state</text>
+<rect x="52" y="385" width="230" height="155" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" /><text x="68" y="413" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="start" >Overlay</text><text x="68" y="435" font-size="13" fill="#A9B7D0" font-weight="500" text-anchor="start" >shadow DOM · no CSS clash</text>
+<text x="68" y="460" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >glow · status panel</text>
+<text x="68" y="486" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >date chips · confetti</text>
+<text x="68" y="512" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >floating mic button</text>
+<rect x="312" y="100" width="440" height="590" rx="18" fill="#202c47" stroke="#FF9933" stroke-width="1.5" />
+<text x="332" y="130" font-size="19" fill="#FF9933" font-weight="800" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >content.js</text>
+<text x="750" y="130" font-size="12.5" fill="#A9B7D0" font-weight="600" text-anchor="end" >isolated world</text>
+<rect x="332" y="150" width="192" height="96" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+<g transform="translate(368 198) scale(.8)" ><path d="M-24 0Q0 -20 24 0Q0 20 -24 0Z" fill="none" stroke="#FF9933" stroke-width="3.5"/><circle r="7" fill="#FF9933"/></g>
+<text x="404" y="194" font-size="17" fill="#F8FAFC" font-weight="800" text-anchor="start" letter-spacing="2">EYES</text>
+<text x="404" y="218" font-size="12.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >scrape schema</text>
+<rect x="540" y="150" width="192" height="96" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+<g transform="translate(576 198) scale(.8)" ><rect x="-22" y="-4.0" width="6" height="8" rx="3" fill="#FF9933"/><rect x="-12" y="-9.0" width="6" height="18" rx="3" fill="#FF9933"/><rect x="-2" y="-15.0" width="6" height="30" rx="3" fill="#FF9933"/><rect x="8" y="-9.0" width="6" height="18" rx="3" fill="#FF9933"/><rect x="18" y="-4.0" width="6" height="8" rx="3" fill="#FF9933"/></g>
+<text x="612" y="194" font-size="17" fill="#F8FAFC" font-weight="800" text-anchor="start" letter-spacing="2">EARS</text>
+<text x="612" y="218" font-size="12.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >speech → text</text>
+<rect x="332" y="262" width="192" height="96" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+<g transform="translate(368 310) scale(.8)" ><path d="M-12 -20L-12 16L-3 8L4 22L10 19L3 6L15 6Z" fill="#FF9933"/></g>
+<text x="404" y="306" font-size="17" fill="#F8FAFC" font-weight="800" text-anchor="start" letter-spacing="2">HANDS</text>
+<text x="404" y="330" font-size="12.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >inject values</text>
+<rect x="540" y="262" width="192" height="96" rx="14" fill="#2C3A56" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+<g transform="translate(576 310) scale(.8)" ><path d="M-20 -7h9l12 -10v34l-12 -10h-9z" fill="#FF9933"/><path d="M8 -9q8 9 0 18M14 -15q14 15 0 30" fill="none" stroke="#FF9933" stroke-width="3.2" stroke-linecap="round"/></g>
+<text x="612" y="306" font-size="17" fill="#F8FAFC" font-weight="800" text-anchor="start" letter-spacing="2">MOUTH</text>
+<text x="612" y="330" font-size="12.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >speak &amp; read back</text>
+<rect x="332" y="385" width="400" height="70" rx="14" fill="#34446A" stroke="#FF9933" stroke-width="1.6" />
+<text x="532" y="414" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="middle" >runSession()  ·  conversation loop</text>
+<text x="532" y="438" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="middle" >up to 8 turns · asks, validates, confirms</text>
+<rect x="332" y="480" width="400" height="190" rx="14" fill="#1b2640" stroke="rgba(255,255,255,.12)" stroke-width="1.5" />
+<text x="352" y="510" font-size="15.5" fill="#F8FAFC" font-weight="700" text-anchor="start" >Session state (RAM only)</text>
+<text x="352" y="540" font-size="13.5" fill="#FFD9A8" font-weight="500" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >registry  key → element</text>
+<text x="352" y="568" font-size="13.5" fill="#FFD9A8" font-weight="500" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >filled  key → label, value</text>
+<text x="352" y="596" font-size="13.5" fill="#FFD9A8" font-weight="500" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >rejected  key → why</text>
+<text x="352" y="624" font-size="13.5" fill="#FFD9A8" font-weight="500" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >lastAsked  pending correction</text>
+<text x="352" y="655" font-size="13" fill="#22C55E" font-weight="600" text-anchor="start" >cleared on form submit</text>
+<rect x="810" y="250" width="360" height="280" rx="20" fill="rgba(255,255,255,.03)" stroke="#60A5FA" stroke-width="2" stroke-dasharray="10 7"/><text x="830" y="280" font-size="14.5" fill="#60A5FA" font-weight="800" text-anchor="start" letter-spacing="1.5">SERVICE WORKER</text>
+<rect x="830" y="290" width="320" height="225" rx="14" fill="#202c47" stroke="#60A5FA" stroke-width="1.5" />
+<text x="848" y="318" font-size="18" fill="#93C5FD" font-weight="800" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >background.js</text>
+<circle cx="852" cy="341" r="3.5" fill="#60A5FA"/>
+<text x="864" y="346" font-size="13.2" fill="#A9B7D0" font-weight="500" text-anchor="start" >System prompt (Hinglish rules)</text>
+<circle cx="852" cy="372" r="3.5" fill="#60A5FA"/>
+<text x="864" y="377" font-size="13.2" fill="#A9B7D0" font-weight="500" text-anchor="start" >Model fallback chain</text>
+<circle cx="852" cy="403" r="3.5" fill="#60A5FA"/>
+<text x="864" y="408" font-size="13.2" fill="#A9B7D0" font-weight="500" text-anchor="start" >validate()  strict type guard</text>
+<circle cx="852" cy="434" r="3.5" fill="#60A5FA"/>
+<text x="864" y="439" font-size="13.2" fill="#A9B7D0" font-weight="500" text-anchor="start" >offlineParse()  rule-based</text>
+<circle cx="852" cy="465" r="3.5" fill="#60A5FA"/>
+<text x="864" y="470" font-size="13.2" fill="#A9B7D0" font-weight="500" text-anchor="start" >chrome.storage.local: key·model·lang</text>
+<rect x="810" y="60" width="360" height="150" rx="20" fill="rgba(255,255,255,.03)" stroke="#22C55E" stroke-width="2" stroke-dasharray="10 7"/><text x="830" y="90" font-size="14.5" fill="#22C55E" font-weight="800" text-anchor="start" letter-spacing="1.5">BROWSER SPEECH SERVICE</text>
+<text x="830" y="110" font-size="16" fill="#F8FAFC" font-weight="700" text-anchor="start" >Web Speech API (Chrome / Edge)</text>
+<text x="830" y="136" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >recognition: hi-IN / en-IN</text>
+<text x="830" y="160" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >synthesis: Hindi voice for read-back</text>
+<text x="830" y="188" font-size="13" fill="#22C55E" font-weight="600" text-anchor="start" >raw audio never touches Bol-Tantra</text>
+<rect x="810" y="570" width="360" height="140" rx="20" fill="rgba(255,255,255,.03)" stroke="#C084FC" stroke-width="2" stroke-dasharray="10 7"/><text x="830" y="600" font-size="14.5" fill="#C084FC" font-weight="800" text-anchor="start" letter-spacing="1.5">GOOGLE GEMINI API</text>
+<g transform="translate(852 640) scale(.9)" ><path d="M0 -24C3 -8 8 -3 24 0C8 3 3 8 0 24C-3 8 -8 3 -24 0C-8 -3 -3 -8 0 -24Z" fill="#C084FC"/><circle cx="15" cy="-15" r="3.5" fill="#C084FC"/></g>
+<text x="888" y="628" font-size="16" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >generateContent</text>
+<text x="888" y="652" font-size="12.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >responseMimeType: application/json</text>
+<text x="888" y="676" font-size="13" fill="#D8B4FE" font-weight="600" text-anchor="start" >text only: transcript + labels</text>
+<path class="flow" d="M332 198H284" stroke="#FF9933" stroke-width="3.2" fill="none" marker-end="url(#ah)"/>
+<path class="flow" d="M332 310H284" stroke="#FF9933" stroke-width="3.2" fill="none" marker-end="url(#ah)"/>
+<text x="298" y="188" font-size="11.5" fill="#FFD9A8" font-weight="600" text-anchor="middle" >read</text>
+<text x="298" y="300" font-size="11.5" fill="#FFD9A8" font-weight="600" text-anchor="middle" >write</text>
+<path class="flow" d="M732 202H786V120H808" stroke="#22C55E" stroke-width="3.2" fill="none" marker-end="url(#ahg)" marker-start="url(#ahg)"/>
+<path class="flow" d="M732 316H770V150H808" stroke="#22C55E" stroke-width="3.2" fill="none" marker-end="url(#ahg)"/>
+<path class="flow" d="M732 420H808" stroke="#FF9933" stroke-width="3.2" fill="none" marker-end="url(#ah)"/>
+<text x="770" y="408" font-size="11.5" fill="#FFD9A8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >PROCESS</text>
+<path class="flow" d="M808 450H740" stroke="#FF9933" stroke-width="3.2" fill="none" marker-end="url(#ah)" style="animation-direction:reverse"/>
+<text x="774" y="470" font-size="11.5" fill="#FFD9A8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >JSON</text>
+<path class="flow" d="M990 515V568" stroke="#C084FC" stroke-width="3.2" fill="none" marker-end="url(#ah)" marker-start="url(#ah)"/>
+</svg>

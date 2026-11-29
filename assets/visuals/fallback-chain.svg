@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img" font-family="Montserrat,'Segoe UI',Inter,Roboto,'Noto Sans Devanagari',Arial,sans-serif">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26324F"/><stop offset="1" stop-color="#18223A"/></linearGradient>
+<linearGradient id="og" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A18"/><stop offset="1" stop-color="#E11D48"/></linearGradient>
+<linearGradient id="og2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9933"/><stop offset="1" stop-color="#FF7A18"/></linearGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FF9933"/></marker>
+<marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22C55E"/></marker>
+
+</defs>
+<style>
+.flow{stroke-dasharray:8 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-16}}
+.pulse{animation:pu 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pu{50%{transform:scale(1.07)}}
+
+</style>
+<rect width="1200" height="460" rx="22" fill="url(#bg)"/>
+<text x="600" y="46" font-size="28" fill="#F8FAFC" font-weight="800" text-anchor="middle" >Never leaves the user hanging</text>
+<rect x="40" y="90" width="255" height="140" rx="18" fill="#2C3A56" stroke="#FF9933" stroke-width="2.2" filter="url(#sh)"/>
+<circle cx="74" cy="126" r="18" fill="#FF9933"/><text x="74" y="133" font-size="19" fill="#18223A" font-weight="800" text-anchor="middle" >1</text>
+<text x="102" y="133" font-size="12" fill="#FF9933" font-weight="800" text-anchor="start" letter-spacing="2">AI</text>
+<text x="60" y="174" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >gemini-3.5-flash-lite</text>
+<text x="60" y="202" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >default · editable in Settings</text>
+<path class="flow" d="M298 160h24" stroke="#FF9933" stroke-width="3.5" fill="none"/>
+<text x="310" y="145" font-size="12" fill="#FFD9A8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >404</text>
+<rect x="325" y="118" width="255" height="140" rx="18" fill="#2C3A56" stroke="#60A5FA" stroke-width="2.2" filter="url(#sh)"/>
+<circle cx="359" cy="154" r="18" fill="#60A5FA"/><text x="359" y="161" font-size="19" fill="#18223A" font-weight="800" text-anchor="middle" >2</text>
+<text x="387" y="161" font-size="12" fill="#60A5FA" font-weight="800" text-anchor="start" letter-spacing="2">AI</text>
+<text x="345" y="202" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >gemini-3.6-flash</text>
+<text x="345" y="230" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >tried if model id → 404</text>
+<path class="flow" d="M583 188h24" stroke="#60A5FA" stroke-width="3.5" fill="none"/>
+<text x="595" y="173" font-size="12" fill="#FFD9A8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >404</text>
+<rect x="610" y="146" width="255" height="140" rx="18" fill="#2C3A56" stroke="#C084FC" stroke-width="2.2" filter="url(#sh)"/>
+<circle cx="644" cy="182" r="18" fill="#C084FC"/><text x="644" y="189" font-size="19" fill="#18223A" font-weight="800" text-anchor="middle" >3</text>
+<text x="672" y="189" font-size="12" fill="#C084FC" font-weight="800" text-anchor="start" letter-spacing="2">AI</text>
+<text x="630" y="230" font-size="17" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >gemini-flash-latest</text>
+<text x="630" y="258" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >tried if still 404</text>
+<path class="flow" d="M868 216h24" stroke="#C084FC" stroke-width="3.5" fill="none"/>
+<text x="880" y="201" font-size="12" fill="#FFD9A8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >404</text>
+<rect x="895" y="174" width="255" height="140" rx="18" fill="#2C3A56" stroke="#22C55E" stroke-width="2.2" filter="url(#sh)"/>
+<circle cx="929" cy="210" r="18" fill="#22C55E"/><text x="929" y="217" font-size="19" fill="#18223A" font-weight="800" text-anchor="middle" >4</text>
+<text x="957" y="217" font-size="12" fill="#22C55E" font-weight="800" text-anchor="start" letter-spacing="2">LOCAL</text>
+<text x="915" y="258" font-size="20" fill="#F8FAFC" font-weight="700" text-anchor="start" >Offline parser</text>
+<text x="915" y="286" font-size="13.5" fill="#A9B7D0" font-weight="500" text-anchor="start" >rule-based · Hindi + Devanagari</text>
+<rect x="40" y="350" width="365" height="84" rx="16" fill="#1b2640" stroke="#FF9933" stroke-width="1.6" />
+<rect x="40" y="350" width="7" height="84" rx="3" fill="#FF9933"/>
+<text x="66" y="383" font-size="15.5" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >429 · 500 · 502 · 503 · 504</text>
+<text x="66" y="410" font-size="14" fill="#A9B7D0" font-weight="500" text-anchor="start" >retry once after 700 ms, per model</text>
+<rect x="425" y="350" width="365" height="84" rx="16" fill="#1b2640" stroke="#22C55E" stroke-width="1.6" />
+<rect x="425" y="350" width="7" height="84" rx="3" fill="#22C55E"/>
+<text x="451" y="383" font-size="15.5" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >no API key  ·  network error</text>
+<text x="451" y="410" font-size="14" fill="#A9B7D0" font-weight="500" text-anchor="start" >straight to the offline parser</text>
+<rect x="810" y="350" width="365" height="84" rx="16" fill="#1b2640" stroke="#E11D48" stroke-width="1.6" />
+<rect x="810" y="350" width="7" height="84" rx="3" fill="#E11D48"/>
+<text x="836" y="383" font-size="15.5" fill="#F8FAFC" font-weight="700" text-anchor="start" font-family="'JetBrains Mono','SF Mono',Consolas,'DejaVu Sans Mono',monospace" >400 · 403 (bad key)</text>
+<text x="836" y="410" font-size="14" fill="#A9B7D0" font-weight="500" text-anchor="start" >"Gemini key galat hai" — never silently wrong</text>
+</svg>
