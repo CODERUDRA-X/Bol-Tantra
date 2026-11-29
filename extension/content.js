@@ -3,12 +3,21 @@
   if (window.__boltantra) return;
   window.__boltantra = true;
 
-  const MAX_TURNS = 6, LOW_CONF = 0.6, SILENCE_MS = 2000;
+  const MAX_TURNS = 8, LOW_CONF = 0.6, SILENCE_MS = 2000;
   const docEl = document.documentElement;
   const registry = new Map();  // key -> element | element[] (radio group)
   const labels = new Map();    // key -> human label
   const filled = new Map();    // key -> { label, value }
-  let busy = false, recog = null, interrupted = false, lastAsked = null, speechLang = 'hi-IN', uid = 0;
+  let busy = false, recog = null, interrupted = false, lastAsked = null, speechLang = 'hi-IN', uid = 0, pending = null;
+  const rejected = new Map();   // key -> reason, filled when strict validation rejects a value
+  const reject = (k, why) => { rejected.set(k, why); return false; };
+  const SENSITIVE = /aadhaar|aadhar|mobile|phone|\bpan\b|account|card|otp|cvv/i; // values never sent to the AI
+  const REJECT_MSG = {
+    mobile: 'Mobile number 10 digit ka hona chahiye. Kripya dobara, dheere dheere bataiye.',
+    aadhaar: 'Aadhaar number 12 digit ka hota hai. Kripya dobara bataiye.',
+    number: 'Yeh sankhya sahi nahi lagi, kripya dobara bataiye.',
+    date: 'Yeh tareekh sahi nahi hai, kripya dusri tareekh bataiye.',
+  };
 
   /* ---------- extension/key status flags (the demo portal reads these) ---------- */
   docEl.dataset.boltantra = 'ready';
@@ -67,14 +76,17 @@
     walk(document);
     const skip = ['hidden', 'password', 'submit', 'button', 'reset', 'file', 'image', 'search'];
     return out.filter((el) => !el.disabled && !el.readOnly && !skip.includes(el.type)
-      && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+      && getComputedStyle(el).visibility !== 'hidden' && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
   }
 
   function labelOf(el) {
     let t = '';
     if (el.id) { const l = document.querySelector(`label[for="${CSS.escape(el.id)}"]`); if (l) t = l.innerText; }
     if (!t) { const l = el.closest('label'); if (l) t = l.innerText; }
-    return (t || el.getAttribute('aria-label') || el.placeholder || el.name || el.id || '')
+    if (!t) t = el.getAttribute('aria-label') || '';
+    if (!t && el.getAttribute('aria-labelledby')) t = el.getAttribute('aria-labelledby').split(' ').map((i) => document.getElementById(i)?.innerText || '').join(' ');
+    if (!t) t = el.placeholder || el.previousElementSibling?.innerText || el.parentElement?.previousElementSibling?.innerText || '';
+    return (t || el.name || el.id || '')
       .replace(/\s+/g, ' ').replace(/\*/g, '').trim();
   }
 
@@ -83,8 +95,9 @@
     const schema = [];
     for (const el of collectFields()) {
       const radio = el.type === 'radio';
-      const key = radio ? (el.name || el.id) : (el.id || el.name || (el.dataset.btId ||= 'bt_' + (++uid)));
+      let key = radio ? (el.name || el.id) : (el.id || el.name || (el.dataset.btId ||= 'bt_' + (++uid)));
       if (!key) continue;
+      if (!radio && registry.has(key)) key = (el.dataset.btKey ||= key + '_' + (++uid)); // duplicate ids/names on the page
       const required = el.required || el.getAttribute('aria-required') === 'true';
       if (radio) {
         const item = schema.find((s) => s.key === key);
@@ -95,7 +108,7 @@
         continue;
       }
       registry.set(key, el); labels.set(key, labelOf(el));
-      const item = { key, label: labelOf(el), type: el instanceof HTMLSelectElement ? 'select' : el instanceof HTMLTextAreaElement ? 'textarea' : el.type, required, value: el.value };
+      const item = { key, label: labelOf(el), type: el instanceof HTMLSelectElement ? 'select' : el instanceof HTMLTextAreaElement ? 'textarea' : el.type, required, value: SENSITIVE.test(key + ' ' + labelOf(el)) && el.value ? '(filled)' : el.value };
       if (el instanceof HTMLSelectElement) {
         item.options = [...el.options].filter((o) => o.value !== '').map((o) => o.text.trim());
         item.value = el.value ? el.selectedOptions[0].text.trim() : '';
@@ -140,12 +153,24 @@
       ent.focus({ preventScroll: true }); nativeSet(ent, m.o.value); fire(ent); target = ent;
     } else {
       let val = v;
-      if (ent.type === 'number') { const n = parseInt(v.replace(/\D/g, ''), 10); if (Number.isNaN(n)) return false; val = String(n); }
-      if (ent.type === 'tel') val = v.replace(/[^\d+]/g, '');
-      if (ent.type === 'date' && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+      const hint = (key + ' ' + (labels.get(key) || '')).toLowerCase();
+      if (ent.type === 'number') {
+        const n = parseInt(v.replace(/\D/g, ''), 10);
+        if (Number.isNaN(n) || (ent.min !== '' && n < +ent.min) || (ent.max !== '' && n > +ent.max)) return reject(key, 'number');
+        val = String(n);
+      }
+      if (ent.type === 'tel' || /mobile|phone|aadhaar|aadhar/.test(hint)) {
+        val = v.replace(/[^\d+]/g, '');
+        if (/mobile|phone/.test(hint)) {                                   // Indian mobile: 10 digits, starts 6-9
+          val = val.replace(/^(\+91|91|0)(?=\d{10}$)/, '');
+          if (!/^[6-9]\d{9}$/.test(val)) return reject(key, 'mobile');
+        }
+        if (/aadhaar|aadhar/.test(hint) && !/^\d{12}$/.test(val)) return reject(key, 'aadhaar');
+      }
+      if (ent.type === 'date' && (!/^\d{4}-\d{2}-\d{2}$/.test(v) || (ent.min && v < ent.min) || (ent.max && v > ent.max))) return reject(key, 'date');
       ent.focus({ preventScroll: true }); nativeSet(ent, val); fire(ent); target = ent;
     }
-    filled.set(key, { label: labels.get(key) || key, value: v, type: target.type });
+    filled.set(key, { label: labels.get(key) || key, value: ['tel', 'number'].includes(target.type) ? target.value : v, type: target.type });
     target.scrollIntoView({ block: 'center', behavior: 'smooth' });
     target.animate?.([{ boxShadow: '0 0 0 5px rgba(255,140,0,.9)' }, { boxShadow: '0 0 0 0 rgba(255,140,0,0)' }], { duration: 1500 });
     return true;
@@ -206,7 +231,7 @@
   async function readBack() {
     const items = [...filled.entries()].map(([k, f]) => ({ k, ...f })).filter((i) => i.type !== 'checkbox');
     if (!items.length) return;
-    const nameItem = items.find((i) => /name|naam/i.test(i.k + i.label) && !/father|husband|pita|pati/i.test(i.k + i.label));
+    const nameItem = items.find((i) => /name|naam/i.test(i.k + i.label) && !/father|husband|guardian|\bpita\b|\bpati\b/i.test(i.k + ' ' + i.label));
     const who = nameItem ? nameItem.value.split(' ')[0] + ' ji' : 'Ji';
     const parts = items.map((i) => hiLabel(i.k, i.label));
     const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' aur ' + parts[parts.length - 1] : parts[0];
@@ -217,6 +242,23 @@
     const btn = document.querySelector('button[type=submit],input[type=submit]');
     btn?.animate?.([{ boxShadow: '0 0 0 0 rgba(34,197,94,.9)' }, { boxShadow: '0 0 0 18px rgba(34,197,94,0)' }], { duration: 1200, iterations: 5 });
     await say("Sahi hai toh 'Submit' click karein.");
+  }
+
+  /* ---------- Confirmation: voice "sahi hai" submits, anything else is treated as a correction ---------- */
+  const submitBtn = () => document.querySelector('button[type=submit],input[type=submit]');
+  const YES = /(^|\s)(sahi|theek|thik|haan|han|yes|correct|submit|jama)(\s|$)|सही|ठीक|हाँ|हां|जमा/i;
+  const NO = /galat|nahi|nahin|wrong|change|badal|गलत|नहीं|बदल/i;
+  async function confirmLoop() {
+    ui.show("🎙️ 'Sahi hai' boliye, ya jo galat hai woh bataiye...", '');
+    const { text } = await listen();
+    if (!text) return {};
+    if (YES.test(text) && !NO.test(text)) {
+      if (requiredMissing(collectSchema()).length) return {};          // never submit an incomplete form
+      await say('Theek hai, form submit kar raha hoon.');
+      submitBtn()?.click();
+      return { submitted: true };
+    }
+    return { correction: text };
   }
 
   /* ---------- Ambiguous date -> date-picker chips (next Mon-Sun) ---------- */
@@ -253,13 +295,16 @@
         if (!schema.length) { ui.show('❌ Is page par koi form nahi mila.'); break; }
         if (interrupted) {                                   // date chip was tapped
           interrupted = false;
-          if (!requiredMissing(collectSchema()).length) { await readBack(); break; }
+          if (!requiredMissing(collectSchema()).length) { await readBack(); const c = await confirmLoop(); if (!c.correction) break; pending = c.correction; }
         }
-        ui.show('🎙️ Boliye, main sun raha hoon...', '');
-        const { text, confidence, error } = await listen();
+        let heard;
+        if (pending) { heard = { text: pending, confidence: 1 }; pending = null; }
+        else { ui.show('🎙️ Boliye, main sun raha hoon...', ''); heard = await listen(); }
+        const { text, confidence, error } = heard;
         if (interrupted) continue;
         if (error === 'NO_SR') { ui.show('❌ Is browser me voice recognition nahi hai. Chrome/Edge use karein.'); break; }
         if (error === 'not-allowed') { ui.show('🎤 Mic ki permission dein (address bar me 🔒 → Microphone → Allow).'); break; }
+        if (error && !['no-speech', 'aborted'].includes(error)) { ui.show('❌ Speech error: ' + error); break; }
         if (!text || (confidence > 0 && confidence < LOW_CONF)) {   // never hallucinate on noisy audio
           await say('Shor ke karan sunayi nahi diya, kripya thoda zor se bolein.');
           continue;
@@ -268,9 +313,15 @@
         const res = await chrome.runtime.sendMessage({ type: 'PROCESS', transcript: text, schema, lastAsked });
         if (!res || res.error) { ui.show(errMsg(res?.error)); break; }
 
-        let n = 0;
+        let n = 0; rejected.clear();
         for (const [k, v] of Object.entries(res.fields)) if (applyField(k, v)) n++;
-        ui.show(`✅ ${n} field bhare gaye`, '“' + text + '”');
+        ui.show(`${res.mode === 'offline' ? '⚡' : '✅'} ${n} field bhare gaye`,
+          res.notice === 'KEY_NOT_SET' ? '⚠️ Please set your Gemini Key in the settings (basic offline mode)' : '“' + text + '”');
+        if (rejected.size) {                                   // strict validation failed: ask again, never keep bad data
+          const [k, why] = [...rejected][0]; lastAsked = k;
+          await say(REJECT_MSG[why] || 'Yeh sahi nahi laga, kripya dobara bataiye.');
+          continue;
+        }
 
         if (res.ambiguous) { lastAsked = res.ambiguous.key; showDateChips(lastAsked); await say(res.ambiguous.prompt); continue; }
         const miss = requiredMissing(collectSchema());
@@ -280,6 +331,8 @@
           continue;
         }
         await readBack();
+        const c = await confirmLoop();
+        if (c.correction) { pending = c.correction; continue; }
         break;
       }
     } catch (e) {
@@ -291,7 +344,10 @@
 
   $('fab').addEventListener('click', runSession);
   // Show the mic only on pages that actually have a form (re-checked for SPAs).
-  setInterval(() => { $('fab').style.display = collectFields().length ? 'block' : 'none'; }, 1500);
+  const refreshFab = () => { $('fab').style.display = collectFields().length ? 'block' : 'none'; };
+  let fabT; new MutationObserver(() => { clearTimeout(fabT); fabT = setTimeout(refreshFab, 400); }).observe(document.body, { childList: true, subtree: true });
+  refreshFab();
+  document.addEventListener('submit', () => { filled.clear(); lastAsked = null; pending = null; }, true); // nothing lingers on shared PCs
 
   chrome.runtime.onMessage.addListener((msg, _s, send) => {
     if (msg.type === 'PING') send({ ok: true });
