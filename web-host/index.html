@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jan Seva Kendra | OPD Appointment (Bol-Tantra Demo Portal)</title>
+<style>
+  :root { --navy:#0b2a4a; --saffron:#ff9933; --green:#138808; --bg:#f3f6fa; --line:#cbd5e1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui,'Noto Sans Devanagari',sans-serif; background:var(--bg); color:#0f172a; }
+  .tri { height:6px; background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%); }
+  header { background:var(--navy); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+  header h1 { margin:0; font-size:20px; } header small { color:#9fb6cf; display:block; font-weight:400; }
+  nav span { margin-left:16px; font-size:13px; color:#cfe0f2; }
+  main { max-width:860px; margin:22px auto; padding:0 16px; display:grid; gap:16px; }
+  .card { background:#fff; border-radius:12px; padding:20px 22px; box-shadow:0 2px 10px rgba(11,42,74,.08); }
+  .card h2 { margin:0 0 4px; font-size:17px; color:var(--navy); } .hint { font-size:12px; color:#64748b; margin:0 0 10px; }
+  #banner { border-left:5px solid var(--saffron); background:#fff7ed; }
+  #banner.ok { border-color:var(--green); background:#f0fdf4; } #banner.warn { border-color:#dc2626; background:#fef2f2; }
+  ol { margin:6px 0 0; padding-left:20px; line-height:1.7; font-size:14px; } code { background:#e2e8f0; padding:1px 6px; border-radius:4px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; } .full { grid-column:1/-1; }
+  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
+  label, legend { display:block; font-size:13px; font-weight:600; margin-bottom:4px; } .req::after { content:' *'; color:#dc2626; }
+  input[type=text],input[type=number],input[type=tel],input[type=date],select,textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; font-size:15px; background:#fff; }
+  input:focus,select:focus,textarea:focus { outline:2px solid var(--saffron); border-color:var(--saffron); }
+  fieldset { border:0; padding:0; margin:0; } .radios { display:flex; gap:16px; flex-wrap:wrap; } .radios label,.check label { font-weight:400; display:flex; gap:6px; align-items:center; }
+  button.submit { width:100%; padding:14px; border:0; border-radius:10px; background:var(--navy); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button.submit:hover { background:#123e6b; }
+  pre { background:#0f172a; color:#a7f3d0; padding:12px; border-radius:8px; font-size:12px; overflow:auto; max-height:230px; margin:0; }
+  #done { display:none; background:#f0fdf4; border:2px solid var(--green); } #done.on { display:block; }
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<header>
+  <h1>🏛️ Jan Seva Kendra <small>Common Service Centre · Swasthya Seva Portal</small></h1>
+  <nav><span>Home</span><span>Ration Card</span><span>OPD Booking</span><span>Helpline 1800-000-0000</span></nav>
+</header>
+<main>
+  <section class="card" id="banner">
+    <h2 id="bn-title">🎙️ Bol-Tantra extension</h2>
+    <p class="hint" id="bn-text">Checking extension…</p>
+    <ol>
+      <li><code>chrome://extensions</code> → Developer mode ON → <b>Load unpacked</b> → repo ka <code>extension/</code> folder.</li>
+      <li>Extension popup → ⚙️ Settings me Gemini key daalein (bina key ke app chalta hai, bas AI band rehta hai).</li>
+      <li>Is page par 🎤 dabaiye aur boliye: <i>"Mera naam Rahul... nahi, Ramesh Kumar likho, umar pachees, mobile nau aath saat chhe paanch chaar teen do ek shunya, bukhar hai, kal subah."</i></li>
+    </ol>
+  </section>
+
+  <form id="opd" class="card" autocomplete="off" novalidate>
+    <h2>OPD Appointment Registration</h2>
+    <p class="hint">Sabhi * wale fields zaroori hain · All starred fields are mandatory</p>
+    <div class="grid">
+      <div class="full"><label class="req" for="patientName">Patient Full Name / मरीज़ का नाम</label><input type="text" id="patientName" name="patientName" required /></div>
+      <div><label for="guardianName">Father / Husband Name</label><input type="text" id="guardianName" name="guardianName" /></div>
+      <div><label class="req" for="age">Age / उम्र</label><input type="number" id="age" name="age" min="0" max="120" required /></div>
+      <fieldset class="full"><legend class="req">Gender / लिंग</legend>
+        <div class="radios">
+          <label><input type="radio" name="gender" value="male" required /> Male</label>
+          <label><input type="radio" name="gender" value="female" /> Female</label>
+          <label><input type="radio" name="gender" value="other" /> Other</label>
+        </div></fieldset>
+      <div><label class="req" for="mobile">Mobile Number / मोबाइल</label><input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="10-digit" required /></div>
+      <div><label for="aadhaar">Aadhaar Number (optional)</label><input type="tel" id="aadhaar" name="aadhaar" maxlength="12" placeholder="12-digit" /></div>
+      <div class="full"><label for="address">Address / पता</label><textarea id="address" name="address" rows="2"></textarea></div>
+      <div><label for="state">State</label><select id="state" name="state"><option value="">Select</option><option>Uttar Pradesh</option><option>Bihar</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Tamil Nadu</option><option>Maharashtra</option></select></div>
+      <div><label for="district">District</label><input type="text" id="district" name="district" /></div>
+      <div><label class="req" for="hospital">Hospital</label><select id="hospital" name="hospital" required><option value="">Select</option><option>District Hospital</option><option>Community Health Centre</option><option>AIIMS</option></select></div>
+      <div><label class="req" for="department">Department</label><select id="department" name="department" required><option value="">Select</option><option>General Medicine</option><option>Pediatrics</option><option>Orthopedics</option><option>Gynaecology</option><option>Dermatology</option></select></div>
+      <div><label class="req" for="reason">Reason for Visit</label><select id="reason" name="reason" required><option value="">Select</option><option>Fever</option><option>Cough / Cold</option><option>Stomach Pain</option><option>Headache</option><option>Skin Problem</option><option>Other</option></select></div>
+      <div><label class="req" for="apptDate">Preferred Date</label><input type="date" id="apptDate" name="apptDate" required /></div>
+      <fieldset class="full"><legend>Time Slot</legend>
+        <div class="radios">
+          <label><input type="radio" name="slot" value="morning" /> Morning (9am-12pm)</label>
+          <label><input type="radio" name="slot" value="afternoon" /> Afternoon (12pm-3pm)</label>
+        </div></fieldset>
+      <div class="full"><label for="symptoms">Symptoms / लक्षण</label><textarea id="symptoms" name="symptoms" rows="2"></textarea></div>
+      <div class="full check"><label><input type="checkbox" id="firstVisit" name="firstVisit" /> Pehli baar aa rahe hain (First visit)</label></div>
+    </div>
+    <p></p>
+    <button class="submit" type="submit">Book Appointment / अपॉइंटमेंट बुक करें</button>
+  </form>
+
+  <section class="card" id="done"><h2>✅ Appointment Booked</h2><pre id="receipt"></pre></section>
+  <section class="card"><h2>Live form state</h2><p class="hint">Framework-style state updated only through <code>input</code>/<code>change</code> events, to prove synthetic events work.</p><pre id="state">{}</pre></section>
+</main>
+<script>
+  const form = document.getElementById('opd'), stateEl = document.getElementById('state');
+  const state = {};
+  const sync = (e) => {
+    const t = e.target; if (!t.name) return;
+    state[t.name] = t.type === 'checkbox' ? t.checked : (t.type === 'radio' ? (t.checked ? t.value : state[t.name]) : t.value);
+    stateEl.textContent = JSON.stringify(state, null, 2);
+  };
+  form.addEventListener('input', sync); form.addEventListener('change', sync);
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const missing = [...form.querySelectorAll('[required]')].filter((el) => el.type === 'radio'
+      ? !form.querySelector(`[name="${el.name}"]:checked`) : !el.value);
+    if (missing.length) { missing[0].focus(); return alert('Kripya zaroori fields bharein.'); }
+    document.getElementById('receipt').textContent = 'Token: JSK-' + Math.floor(1000 + Math.random() * 9000) + '\n' + JSON.stringify(state, null, 2);
+    document.getElementById('done').classList.add('on'); document.getElementById('done').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Extension / key status banner (content.js sets these data attributes on <html>)
+  const b = document.getElementById('banner'), bt = document.getElementById('bn-text');
+  setInterval(() => {
+    const d = document.documentElement.dataset;
+    b.className = 'card';
+    if (!d.boltantra) { bt.textContent = 'Extension abhi detect nahi hui. Neeche ke steps follow karein. (Portal bina extension ke bhi chalta hai.)'; }
+    else if (d.boltantraKey !== 'set') { b.classList.add('warn'); bt.textContent = '⚠️ Please set your Gemini Key in the settings'; }
+    else { b.classList.add('ok'); bt.textContent = '✅ Extension active aur Gemini key set hai. Mic 🎤 dabaiye aur boliye.'; }
+  }, 1000);
+</script>
+</body>
+</html>
