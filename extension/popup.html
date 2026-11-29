@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head><meta charset="UTF-8" /><link rel="stylesheet" href="popup.css" /></head>
+<body>
+  <h1>🎙️ Bol-Tantra</h1>
+  <p class="sub">Mic dabaiye, Hinglish me boliye, form bhar jayega.</p>
+  <div id="warn" class="warn" hidden>⚠️ Please set your Gemini Key in the settings</div>
+  <button id="mic" title="Bolna shuru karein">🎤</button>
+  <div id="status">Taiyaar hai.</div>
+  <details id="settings">
+    <summary>⚙️ Settings</summary>
+    <label>Gemini API key</label>
+    <input id="key" type="password" placeholder="Paste key (sirf is browser me save hoti hai)" />
+    <label>Model</label>
+    <input id="model" placeholder="gemini-3.8-flash" />
+    <label>Bolne ki bhasha</label>
+    <select id="lang"><option value="hi-IN">Hinglish / Hindi (hi-IN)</option><option value="en-IN">Indian English (en-IN)</option></select>
+    <button class="small" id="save">Save</button>
+  </details>
+  <script src="popup.js"></script>
+</body>
+</html>
