@@ -1,4 +1,4 @@
-# 🎙️ Bol-Tantra — "Boliye, form bhar jayega"
+# 🎙️ Bol-Tantra — "Boliye, form bhar jayega" :)
 
 Voice-first Chrome extension (MV3) that turns any complex web form into a Hinglish conversation.
 Built for the **Scaler x Wispr Hackathon** (theme: Everyday access for all / Public infrastructure).
