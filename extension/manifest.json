@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Bol-Tantra",
+  "version": "1.0.0",
+  "description": "Voice-first form filler for Hinglish speakers. Boliye, form bhar jayega.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://generativelanguage.googleapis.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Bol-Tantra" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle" }
+  ]
+}
