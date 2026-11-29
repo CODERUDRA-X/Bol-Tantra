@@ -8,7 +8,7 @@
   const registry = new Map();  // key -> element | element[] (radio group)
   const labels = new Map();    // key -> human label
   const filled = new Map();    // key -> { label, value }
-  let busy = false, recog = null, interrupted = false, lastAsked = null, speechLang = 'hi-IN', uid = 0, pending = null;
+  let busy = false, recog = null, interrupted = false, lastAsked = null, speechLang = 'hi-IN', uid = 0, pending = null, celebrated = false;
   const rejected = new Map();   // key -> reason, filled when strict validation rejects a value
   const reject = (k, why) => { rejected.set(k, why); return false; };
   const SENSITIVE = /aadhaar|aadhar|mobile|phone|\bpan\b|account|card|otp|cvv/i; // values never sent to the AI
@@ -48,7 +48,7 @@
     #chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     .chip{border:1px solid #fb923c;background:#1e293b;color:#fed7aa;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:12px}
     .chip:hover{background:#9a3412}
-  </style><div id="glow"></div>
+  </style><div id="glow"></div><canvas id="cf" style="position:fixed;inset:0;pointer-events:none"></canvas>
   <div id="panel"><div id="st"></div><div id="tx"></div><div id="chips"></div></div>
   <button id="fab" title="Bol-Tantra: boliye">🎤</button>`;
   document.body.appendChild(host);
@@ -244,6 +244,21 @@
     await say("Sahi hai toh 'Submit' click karein.");
   }
 
+  /* ---------- Celebration: dependency-free confetti (MV3 forbids remote scripts) ---------- */
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('cf'), g = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const cols = ['#ff9933', '#138808', '#ffffff', '#2563eb', '#e11d48'];
+    const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight * 0.55, vx: (Math.random() - 0.5) * 16,
+      vy: -Math.random() * 15 - 4, s: 5 + Math.random() * 6, r: Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)] }));
+    let f = 0;
+    (function tick() {
+      g.clearRect(0, 0, c.width, c.height);
+      for (const p of P) { p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.r += 0.2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6); g.restore(); }
+      if (++f < 110) requestAnimationFrame(tick); else g.clearRect(0, 0, c.width, c.height);
+    })();
+  }
+
   /* ---------- Confirmation: voice "sahi hai" submits, anything else is treated as a correction ---------- */
   const submitBtn = () => document.querySelector('button[type=submit],input[type=submit]');
   const YES = /(^|\s)(sahi|theek|thik|haan|han|yes|correct|submit|jama)(\s|$)|सही|ठीक|हाँ|हां|जमा/i;
@@ -286,7 +301,7 @@
   /* ---------- Main conversation loop ---------- */
   async function runSession() {
     if (busy) return;
-    busy = true; filled.clear(); lastAsked = null;
+    busy = true; filled.clear(); lastAsked = null; celebrated = false;
     try {
       const st = await chrome.storage.local.get('speechLang');
       speechLang = st.speechLang || 'hi-IN';
@@ -330,6 +345,7 @@
           await say(res.prompt || `Ji, ${miss[0].label} bataiye.`);
           continue;
         }
+        if (!celebrated) { celebrated = true; confetti(); }   // form complete
         await readBack();
         const c = await confirmLoop();
         if (c.correction) { pending = c.correction; continue; }
