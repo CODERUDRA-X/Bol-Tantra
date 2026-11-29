@@ -81,10 +81,10 @@
   </form>
 
   <section class="card" id="done"><h2>✅ Appointment Booked</h2><pre id="receipt"></pre></section>
-  <section class="card"><h2>Live form state</h2><p class="hint">Framework-style state updated only through <code>input</code>/<code>change</code> events, to prove synthetic events work.</p><pre id="state">{}</pre></section>
+  <section class="card"><h2>Live form state</h2><p class="hint">Framework-style state updated only through <code>input</code>/<code>change</code> events, to prove synthetic events work.</p><pre id="liveState">{}</pre></section>
 </main>
 <script>
-  const form = document.getElementById('opd'), stateEl = document.getElementById('state');
+  const form = document.getElementById('opd'), stateEl = document.getElementById('liveState'); // NOT 'state': <select id="state"> already owns that id
   const state = {};
   const sync = (e) => {
     const t = e.target; if (!t.name) return;
