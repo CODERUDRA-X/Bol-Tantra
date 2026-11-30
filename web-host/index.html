@@ -45,6 +45,12 @@
   .chip { border:1px solid var(--saffron); background:#fff; border-radius:999px; padding:5px 11px; font-size:.75rem; cursor:pointer; margin:6px 6px 0 0; }
   #dstatus { font-size:.85rem; margin:8px 0; min-height:1.2em; font-weight:600; color:var(--navy); }
   footer { text-align:center; font-size:.75rem; color:#64748b; padding:18px 12px 30px; }
+
+  nav a.disabled {
+  opacity: .65;
+  cursor: default;
+}
+
 </style>
 </head>
 <body>
@@ -56,7 +62,27 @@
   <div class="brand"><span class="em" aria-hidden="true">🏛️</span><h1>Jan Seva Kendra <small>Common Service Centre · Swasthya Seva Portal · जन सेवा केंद्र</small></h1></div>
   <a class="dl" id="dl" href="./bol-tantra-extension.zip" download>📥 Download Extension</a>
 </header>
-<nav aria-label="Main"><a href="#">Home</a><a href="#">Ration Card</a><a class="on" href="#opd">OPD Booking</a><a href="#">Track Application</a><a href="#">Helpline 1800-000-0000</a></nav>
+<nav aria-label="Main">
+  <a class="on" href="#opd">OPD Booking</a>
+
+  <a class="disabled"
+     aria-disabled="true"
+     title="Coming soon">
+    Ration Card
+  </a>
+
+  <a class="disabled"
+     aria-disabled="true"
+     title="Coming soon">
+    Track Application
+  </a>
+
+  <a class="disabled"
+     aria-disabled="true"
+     title="Coming soon">
+    Helpline 1800-000-0000
+  </a>
+</nav>
 <div class="ticker" aria-hidden="true"><span>📢 OPD registration open 9am-3pm · Aadhaar saath layein · Ab bolkar bhi form bharein: Bol-Tantra voice assistant · Koi agent fee nahi · 📢</span></div>
 
 <main id="content">
