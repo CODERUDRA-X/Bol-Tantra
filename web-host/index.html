@@ -142,7 +142,7 @@ form.addEventListener('submit', (e) => {
 const setFs = (px) => document.documentElement.style.setProperty('--fs', px + 'px');
 fs0.onclick = () => setFs(16); document.getElementById('fs-').onclick = () => setFs(14); fs1.onclick = () => setFs(19);
 // If the zip is missing (e.g. static host without the Docker build step), send visitors to the source repo instead.
-const REPO_URL = 'https://github.com/CODERUDRA-X'; // TODO: replace with the exact repo URL
+const REPO_URL = 'https://github.com/CODERUDRA-X/Bol-Tantra'; // TODO: replace with the exact repo URL
 fetch('./bol-tantra-extension.zip', { method: 'HEAD' }).then((r) => { if (!r.ok) throw 0; })
   .catch(() => { const a = document.getElementById('dl'); a.href = REPO_URL; a.removeAttribute('download'); a.target = '_blank'; a.textContent = '📥 Get Extension (GitHub)'; });
 
