@@ -1,0 +1,23 @@
+# VCS / deps / secrets
+.git
+.gitignore
+node_modules
+.env
+.env.*
+
+# Editor + OS noise
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+*.log
+
+# Docs and heavy assets (not needed in the image)
+docs
+*.md
+*.mp4
+*.mov
+*.mkv
+*.zip
+*.psd
+demo
