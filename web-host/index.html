@@ -3,47 +3,81 @@
 <head>
 <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Jan Seva Kendra | OPD Appointment (Bol-Tantra Demo Portal)</title>
+<meta name="description" content="Jan Seva Kendra demo portal: book an OPD appointment by voice in Hinglish with Bol-Tantra." />
 <style>
-  :root { --navy:#0b2a4a; --saffron:#ff9933; --green:#138808; --bg:#f3f6fa; --line:#cbd5e1; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui,'Noto Sans Devanagari',sans-serif; background:var(--bg); color:#0f172a; }
+  :root { --navy:#0b2a4a; --navy2:#123e6b; --saffron:#ff9933; --green:#138808; --bg:#f1f5f9; --line:#cbd5e1; --fs:16px; }
+  * { box-sizing:border-box; }
+  html { font-size:var(--fs); scroll-behavior:smooth; }
+  body { margin:0; font-family:system-ui,'Noto Sans Devanagari','Segoe UI',sans-serif; background:var(--bg); color:#0f172a; }
+  a { color:inherit; } .skip { position:absolute; left:-999px; } .skip:focus { left:8px; top:8px; background:#fff; padding:6px 10px; z-index:99; }
+  .util { background:#06192e; color:#cbd5e1; font-size:.75rem; padding:5px 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .util button { background:none; border:1px solid #475569; color:#e2e8f0; border-radius:4px; cursor:pointer; padding:0 7px; margin-left:4px; }
   .tri { height:6px; background:linear-gradient(90deg,var(--saffron) 33%,#fff 33% 66%,var(--green) 66%); }
-  header { background:var(--navy); color:#fff; padding:16px 24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-  header h1 { margin:0; font-size:20px; } header small { color:#9fb6cf; display:block; font-weight:400; }
-  nav span { margin-left:16px; font-size:13px; color:#cfe0f2; }
-  main { max-width:860px; margin:22px auto; padding:0 16px; display:grid; gap:16px; }
+  header { background:var(--navy); color:#fff; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:12px; } .brand .em { font-size:2.1rem; }
+  .brand h1 { margin:0; font-size:1.3rem; } .brand small { display:block; color:#9fb6cf; font-weight:400; font-size:.78rem; }
+  .dl { background:var(--saffron); color:#1a1200; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:8px; font-size:.9rem; box-shadow:0 2px 8px rgba(0,0,0,.3); white-space:nowrap; }
+  .dl:hover { background:#ffad4d; }
+  nav { background:var(--navy2); padding:0 24px; display:flex; flex-wrap:wrap; } nav a { color:#dbe7f5; text-decoration:none; padding:10px 14px; font-size:.85rem; } nav a.on { background:#0b2a4a; border-bottom:3px solid var(--saffron); }
+  .ticker { background:#fff7ed; border-bottom:1px solid #fed7aa; overflow:hidden; white-space:nowrap; font-size:.8rem; padding:6px 0; }
+  .ticker span { display:inline-block; padding-left:100%; animation:mq 32s linear infinite; } @keyframes mq { to { transform:translateX(-100%); } }
+  main { max-width:900px; margin:20px auto; padding:0 16px; display:grid; gap:16px; }
   .card { background:#fff; border-radius:12px; padding:20px 22px; box-shadow:0 2px 10px rgba(11,42,74,.08); }
-  .card h2 { margin:0 0 4px; font-size:17px; color:var(--navy); } .hint { font-size:12px; color:#64748b; margin:0 0 10px; }
-  #banner { border-left:5px solid var(--saffron); background:#fff7ed; }
-  #banner.ok { border-color:var(--green); background:#f0fdf4; } #banner.warn { border-color:#dc2626; background:#fef2f2; }
-  ol { margin:6px 0 0; padding-left:20px; line-height:1.7; font-size:14px; } code { background:#e2e8f0; padding:1px 6px; border-radius:4px; }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; } .full { grid-column:1/-1; }
-  @media (max-width:640px){ .grid{grid-template-columns:1fr;} }
-  label, legend { display:block; font-size:13px; font-weight:600; margin-bottom:4px; } .req::after { content:' *'; color:#dc2626; }
-  input[type=text],input[type=number],input[type=tel],input[type=date],select,textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; font-size:15px; background:#fff; }
-  input:focus,select:focus,textarea:focus { outline:2px solid var(--saffron); border-color:var(--saffron); }
+  .card h2 { margin:0 0 4px; font-size:1.1rem; color:var(--navy); } .hint { font-size:.78rem; color:#64748b; margin:0 0 10px; }
+  #banner { border-left:5px solid var(--saffron); background:#fff7ed; } #banner.ok { border-color:var(--green); background:#f0fdf4; } #banner.warn { border-color:#dc2626; background:#fef2f2; }
+  ol { margin:6px 0 0; padding-left:20px; line-height:1.7; font-size:.88rem; } code { background:#e2e8f0; padding:1px 6px; border-radius:4px; font-size:.82em; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px 16px; } .full { grid-column:1/-1; } @media (max-width:640px) { .grid { grid-template-columns:1fr; } }
+  label, legend { display:block; font-size:.82rem; font-weight:600; margin-bottom:4px; } .req::after { content:' *'; color:#dc2626; }
+  input[type=text],input[type=number],input[type=tel],input[type=date],select,textarea { width:100%; padding:10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible { outline:2px solid var(--saffron); outline-offset:1px; }
   fieldset { border:0; padding:0; margin:0; } .radios { display:flex; gap:16px; flex-wrap:wrap; } .radios label,.check label { font-weight:400; display:flex; gap:6px; align-items:center; }
-  button.submit { width:100%; padding:14px; border:0; border-radius:10px; background:var(--navy); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
-  button.submit:hover { background:#123e6b; }
-  pre { background:#0f172a; color:#a7f3d0; padding:12px; border-radius:8px; font-size:12px; overflow:auto; max-height:230px; margin:0; }
+  button.submit { width:100%; padding:14px; border:0; border-radius:10px; background:var(--navy); color:#fff; font-size:1rem; font-weight:600; cursor:pointer; } button.submit:hover { background:var(--navy2); }
+  pre { background:#0f172a; color:#a7f3d0; padding:12px; border-radius:8px; font-size:.75rem; overflow:auto; max-height:230px; margin:0; white-space:pre-wrap; }
   #done { display:none; background:#f0fdf4; border:2px solid var(--green); } #done.on { display:block; }
+  /* demo (no-extension) voice panel */
+  #demo { border:2px dashed var(--saffron); background:#fffbf5; } #demo[hidden] { display:none; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; } .row input { flex:1; min-width:200px; }
+  .btn { border:0; border-radius:8px; padding:10px 14px; cursor:pointer; font-weight:600; background:var(--navy); color:#fff; }
+  .mic { background:linear-gradient(135deg,#ff7a18,#e11d48); width:46px; font-size:1.2rem; } .mic.rec { animation:pl 1.2s infinite; }
+  @keyframes pl { 0% { box-shadow:0 0 0 0 rgba(225,29,72,.7); } 100% { box-shadow:0 0 0 16px rgba(225,29,72,0); } }
+  .chip { border:1px solid var(--saffron); background:#fff; border-radius:999px; padding:5px 11px; font-size:.75rem; cursor:pointer; margin:6px 6px 0 0; }
+  #dstatus { font-size:.85rem; margin:8px 0; min-height:1.2em; font-weight:600; color:var(--navy); }
+  footer { text-align:center; font-size:.75rem; color:#64748b; padding:18px 12px 30px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#opd">Skip to form</a>
+<div class="util"><span>🇮🇳 Digital India · Hackathon demo portal (not an official government website)</span>
+  <span>Text size <button id="fs-" aria-label="Smaller text">A-</button><button id="fs0" aria-label="Normal text">A</button><button id="fs1" aria-label="Larger text">A+</button></span></div>
 <div class="tri"></div>
 <header>
-  <h1>🏛️ Jan Seva Kendra <small>Common Service Centre · Swasthya Seva Portal</small></h1>
-  <nav><span>Home</span><span>Ration Card</span><span>OPD Booking</span><span>Helpline 1800-000-0000</span></nav>
+  <div class="brand"><span class="em" aria-hidden="true">🏛️</span><h1>Jan Seva Kendra <small>Common Service Centre · Swasthya Seva Portal · जन सेवा केंद्र</small></h1></div>
+  <a class="dl" id="dl" href="./bol-tantra-extension.zip" download>📥 Download Extension</a>
 </header>
-<main>
-  <section class="card" id="banner">
-    <h2 id="bn-title">🎙️ Bol-Tantra extension</h2>
-    <p class="hint" id="bn-text">Checking extension…</p>
+<nav aria-label="Main"><a href="#">Home</a><a href="#">Ration Card</a><a class="on" href="#opd">OPD Booking</a><a href="#">Track Application</a><a href="#">Helpline 1800-000-0000</a></nav>
+<div class="ticker" aria-hidden="true"><span>📢 OPD registration open 9am-3pm · Aadhaar saath layein · Ab bolkar bhi form bharein: Bol-Tantra voice assistant · Koi agent fee nahi · 📢</span></div>
+
+<main id="content">
+  <section class="card" id="banner" aria-live="polite">
+    <h2 id="bn-title">🎙️ Bol-Tantra Voice Assistant</h2>
+    <p class="hint" id="bn-text">Extension check ho rahi hai…</p>
     <ol>
-      <li><code>chrome://extensions</code> → Developer mode ON → <b>Load unpacked</b> → repo ka <code>extension/</code> folder.</li>
-      <li>Extension popup → ⚙️ Settings me Gemini key daalein (bina key ke app chalta hai, bas AI band rehta hai).</li>
-      <li>Is page par 🎤 dabaiye aur boliye: <i>"Mera naam Rahul... nahi, Ramesh Kumar likho, umar pachees, mobile nau aath saat chhe paanch chaar teen do ek shunya, bukhar hai, kal subah."</i></li>
+      <li><b>📥 Download Extension</b> (top right) → zip ko unzip karein.</li>
+      <li><code>chrome://extensions</code> → Developer mode ON → <b>Load unpacked</b> → unzipped folder.</li>
+      <li>Popup → ⚙️ Settings me Gemini key daalein (bina key ke basic offline mode chalta hai).</li>
+      <li>🎤 dabaiye aur boliye: <i>"Mera naam Rahul... nahi, Ramesh Kumar likho, umar pachees, mobile nau aath saat chhe paanch chaar teen do ek shunya, bukhar hai, kal subah."</i></li>
     </ol>
+  </section>
+
+  <section class="card" id="demo" hidden>
+    <h2>🧪 Try it now, no install (Offline Demo Engine)</h2>
+    <p class="hint">Extension nahi mili, isliye yahin par rule-based Hinglish engine chal raha hai. Extension me Gemini AI jud jaata hai (zyada samajh, har website par kaam).</p>
+    <div class="row"><button class="btn mic" id="mic" title="Boliye" aria-label="Speak">🎤</button>
+      <input type="text" id="say" placeholder="Boliye ya yahan likhiye: Mera naam Rahul nahi Ramesh Kumar likho, umar 25..." aria-label="Hinglish sentence" />
+      <button class="btn" id="go">Form bharo</button></div>
+    <div id="samples"></div>
+    <div id="dstatus" aria-live="polite"></div><div id="chips"></div>
+    <pre id="out">{}</pre>
   </section>
 
   <form id="opd" class="card" autocomplete="off" novalidate>
@@ -59,8 +93,8 @@
           <label><input type="radio" name="gender" value="female" /> Female</label>
           <label><input type="radio" name="gender" value="other" /> Other</label>
         </div></fieldset>
-      <div><label class="req" for="mobile">Mobile Number / मोबाइल</label><input type="tel" id="mobile" name="mobile" maxlength="10" placeholder="10-digit" required /></div>
-      <div><label for="aadhaar">Aadhaar Number (optional)</label><input type="tel" id="aadhaar" name="aadhaar" maxlength="12" placeholder="12-digit" /></div>
+      <div><label class="req" for="mobile">Mobile Number / मोबाइल</label><input type="tel" id="mobile" name="mobile" maxlength="10" inputmode="numeric" placeholder="10-digit" required /></div>
+      <div><label for="aadhaar">Aadhaar Number (optional)</label><input type="tel" id="aadhaar" name="aadhaar" maxlength="12" inputmode="numeric" placeholder="12-digit" /></div>
       <div class="full"><label for="address">Address / पता</label><textarea id="address" name="address" rows="2"></textarea></div>
       <div><label for="state">State</label><select id="state" name="state"><option value="">Select</option><option>Uttar Pradesh</option><option>Bihar</option><option>Madhya Pradesh</option><option>Rajasthan</option><option>Tamil Nadu</option><option>Maharashtra</option></select></div>
       <div><label for="district">District</label><input type="text" id="district" name="district" /></div>
@@ -83,34 +117,148 @@
   <section class="card" id="done"><h2>✅ Appointment Booked</h2><pre id="receipt"></pre></section>
   <section class="card"><h2>Live form state</h2><p class="hint">Framework-style state updated only through <code>input</code>/<code>change</code> events, to prove synthetic events work.</p><pre id="liveState">{}</pre></section>
 </main>
+<footer>Jan Seva Kendra is a fictional demo portal built to showcase Bol-Tantra · #build4bharat · No data leaves your browser from this page.</footer>
+
 <script>
-  const form = document.getElementById('opd'), stateEl = document.getElementById('liveState'); // NOT 'state': <select id="state"> already owns that id
-  const state = {};
-  const sync = (e) => {
-    const t = e.target; if (!t.name) return;
-    state[t.name] = t.type === 'checkbox' ? t.checked : (t.type === 'radio' ? (t.checked ? t.value : state[t.name]) : t.value);
-    stateEl.textContent = JSON.stringify(state, null, 2);
-  };
-  form.addEventListener('input', sync); form.addEventListener('change', sync);
+/* ===================== Form state + submit ===================== */
+const form = document.getElementById('opd'), stateEl = document.getElementById('liveState'); // NOT 'state': <select id="state"> owns that id
+const state = {};
+const sync = (e) => {
+  const t = e.target; if (!t.name) return;
+  state[t.name] = t.type === 'checkbox' ? t.checked : (t.type === 'radio' ? (t.checked ? t.value : state[t.name]) : t.value);
+  stateEl.textContent = JSON.stringify(state, null, 2);
+};
+form.addEventListener('input', sync); form.addEventListener('change', sync);
+const missingRequired = () => [...form.querySelectorAll('[required]')].filter((el) => el.type === 'radio' ? !form.querySelector(`[name="${el.name}"]:checked`) : !el.value);
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const m = missingRequired();
+  if (m.length) { m[0].focus(); return alert('Kripya zaroori fields bharein.'); }
+  document.getElementById('receipt').textContent = 'Token: JSK-' + Math.floor(1000 + Math.random() * 9000) + '\n' + JSON.stringify(state, null, 2);
+  const d = document.getElementById('done'); d.classList.add('on'); d.scrollIntoView({ behavior: 'smooth' });
+});
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const missing = [...form.querySelectorAll('[required]')].filter((el) => el.type === 'radio'
-      ? !form.querySelector(`[name="${el.name}"]:checked`) : !el.value);
-    if (missing.length) { missing[0].focus(); return alert('Kripya zaroori fields bharein.'); }
-    document.getElementById('receipt').textContent = 'Token: JSK-' + Math.floor(1000 + Math.random() * 9000) + '\n' + JSON.stringify(state, null, 2);
-    document.getElementById('done').classList.add('on'); document.getElementById('done').scrollIntoView({ behavior: 'smooth' });
-  });
+/* ===================== Text size + download fallback ===================== */
+const setFs = (px) => document.documentElement.style.setProperty('--fs', px + 'px');
+fs0.onclick = () => setFs(16); document.getElementById('fs-').onclick = () => setFs(14); fs1.onclick = () => setFs(19);
+// If the zip is missing (e.g. static host without the Docker build step), send visitors to the source repo instead.
+const REPO_URL = 'https://github.com/CODERUDRA-X'; // TODO: replace with the exact repo URL
+fetch('./bol-tantra-extension.zip', { method: 'HEAD' }).then((r) => { if (!r.ok) throw 0; })
+  .catch(() => { const a = document.getElementById('dl'); a.href = REPO_URL; a.removeAttribute('download'); a.target = '_blank'; a.textContent = '📥 Get Extension (GitHub)'; });
 
-  // Extension / key status banner (content.js sets these data attributes on <html>)
-  const b = document.getElementById('banner'), bt = document.getElementById('bn-text');
-  setInterval(() => {
-    const d = document.documentElement.dataset;
-    b.className = 'card';
-    if (!d.boltantra) { bt.textContent = 'Extension abhi detect nahi hui. Neeche ke steps follow karein. (Portal bina extension ke bhi chalta hai.)'; }
-    else if (d.boltantraKey !== 'set') { b.classList.add('warn'); bt.textContent = '⚠️ Please set your Gemini Key in the settings'; }
-    else { b.classList.add('ok'); bt.textContent = '✅ Extension active aur Gemini key set hai. Mic 🎤 dabaiye aur boliye.'; }
-  }, 1000);
+/*PARSER_START*/
+/* ===================== Offline Hinglish parser (simplified port of background.js offlineParse) ===================== */
+const DW = { shunya: 0, zero: 0, 'शून्य': 0, ek: 1, 'एक': 1, do: 2, 'दो': 2, teen: 3, 'तीन': 3, char: 4, chaar: 4, 'चार': 4, paanch: 5, panch: 5, 'पांच': 5, 'पाँच': 5,
+  chhe: 6, chhah: 6, che: 6, 'छह': 6, 'छः': 6, 'छे': 6, saat: 7, 'सात': 7, aath: 8, 'आठ': 8, nau: 9, 'नौ': 9 };
+const REASONS = [[/bukhar|बुखार|fever/, 'Fever'], [/khansi|खांसी|खाँसी|jukam|zukam|जुकाम|cough|cold/, 'Cough / Cold'], [/pet\s*(me|mein|में)?\s*(dard|दर्द)|पेट|stomach/, 'Stomach Pain'],
+  [/sir\s*dard|sar\s*dard|सिर\s*दर्द|सिरदर्द|headache/, 'Headache'], [/skin|khujli|खुजली|त्वचा/, 'Skin Problem']];
+const WD = [/ (somvar|peer|monday) |सोमवार|पीर/, / (mangalvar|tuesday) |मंगलवार/, / (budhvar|wednesday) |बुधवार/, / (guruvar|veervar|thursday) |गुरुवार|वीरवार/,
+  / (shukravar|friday) |शुक्रवार/, / (shanivar|saturday) |शनिवार/, / (ravivar|itwar|sunday) |रविवार|इतवार/];
+const STOP = '(?=\\s+(?:hai|है|age|umar|umr|उम्र|उमर|mobile|मोबाइल|number|नंबर|aur|और|bukhar|बुखार)(?:\\s|$)|\\s*$)';
+const isoDay = (n) => { const d = new Date(Date.now() + n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+function parseHinglish(raw) {
+  let t = ' ' + raw.toLowerCase().replace(/[,।.]/g, ' ').replace(/\s+/g, ' ') + ' ';
+  const has = (re) => re.test(t), f = {}, bad = {}; let ambiguous = false;
+  const proper = (s) => s.replace(/(^|\s)(\S)/g, (_, a, b) => a + b.toUpperCase());
+  const clean = (v) => proper(v.replace(/^(?:.*\s)?(?:nahi|nahin|sorry|matlab|kat do|hata do|नहीं|सॉरी|मतलब|कट दो|हटा दो)\s+/, '').replace(/^(?:naam|नाम)\s+/, '').replace(/\s+(?:likho|लिखो|likhiye|hai|है)$/, '').trim());
+  const g = t.match(new RegExp('(?:pita ka naam|father name|पिता का नाम|पति का नाम)\\s+(.+?)' + STOP));
+  if (g) { f.guardianName = clean(g[1]); t = t.replace(g[0], ' '); }
+  const n = t.match(new RegExp('(?:mera naam|my name is|मेरा नाम|naam|नाम)\\s+(.+?)' + STOP));
+  if (n && clean(n[1])) f.patientName = clean(n[1]);
+  const a = t.match(/(?:age|umar|umr|उम्र|उमर)\s*(?:hai|है)?\s*(\d{1,3})/) || t.match(/(\d{1,3})\s*(?:saal|साल|years)/);
+  if (a) { if (+a[1] <= 120) f.age = a[1]; else bad.age = 'Umar sahi nahi lagi, kripya dobara bataiye.'; }
+  const tp = t.replace(/ (likh|likho|kar|kat|hata|de|bata|bhar) (do|दो) /g, ' $1 ');        // verb "do" is not the digit 2
+  const runs = []; let cur = '';
+  for (const w of tp.trim().split(' ')) { const d = /^\d+$/.test(w) ? w : DW[w]; if (d !== undefined) cur += d; else { if (cur) runs.push(cur); cur = ''; } }
+  if (cur) runs.push(cur);
+  const num = runs.sort((x, y) => y.length - x.length)[0];
+  if (num && num.length >= 10) {
+    if (num.length === 12) f.aadhaar = num;
+    else { const m = num.replace(/^(91|0)(?=\d{10}$)/, ''); if (/^[6-9]\d{9}$/.test(m)) f.mobile = m; else bad.mobile = 'Mobile number 10 digit ka hona chahiye. Kripya dobara, dheere dheere bataiye.'; }
+  }
+  for (const [re, label] of REASONS) if (has(re)) { f.reason = label; break; }
+  const wd = WD.findIndex((re) => has(re)), nextWeek = has(/agle hafte|अगले हफ्ते|अगले सप्ताह|next week/), dow = new Date().getDay();
+  if (wd >= 0) f.apptDate = isoDay(nextWeek ? ((8 - dow) % 7 || 7) + wd : ((wd + 1) % 7 - dow + 7) % 7 || 7);
+  else if (nextWeek) ambiguous = true;
+  else if (has(/parso|परसों/)) f.apptDate = isoDay(2); else if (has(/ kal |कल/)) f.apptDate = isoDay(1); else if (has(/ aaj |आज/)) f.apptDate = isoDay(0);
+  if (has(/ (female|mahila|aurat|ladki|महिला|औरत|लड़की) /)) f.gender = 'female'; else if (has(/ (male|purush|aadmi|ladka|पुरुष|आदमी|लड़का) /)) f.gender = 'male';
+  if (has(/subah|सुबह|morning/)) f.slot = 'morning'; else if (has(/dopahar|दोपहर|afternoon/)) f.slot = 'afternoon';
+  return { fields: f, rejected: bad, ambiguous };
+}
+/*PARSER_END*/
+
+/* ===================== Demo engine UI (only active when the extension is NOT detected) ===================== */
+const $ = (id) => document.getElementById(id);
+const FIELD_HI = { patientName: 'naam', guardianName: 'pita ka naam', age: 'umar', mobile: 'mobile number', aadhaar: 'Aadhaar number', reason: 'bimari ka karan', apptDate: 'tareekh', gender: 'ling', slot: 'samay' };
+const ASK = { patientName: 'mareez ka naam', age: 'umar', gender: 'ling (male ya female)', mobile: 'mobile number', hospital: 'aspatal ka naam', department: 'vibhag', reason: 'aane ka karan', apptDate: 'tareekh' };
+
+function put(id, val) {
+  let el;
+  if (id === 'gender' || id === 'slot') { el = form.querySelector(`[name="${id}"][value="${val}"]`); if (!el) return false; el.checked = true; }
+  else { el = $(id); if (!el) return false; if (el.tagName === 'SELECT') { const o = [...el.options].find((x) => x.text === val); if (!o) return false; el.value = o.value; } else el.value = val; }
+  el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true }));
+  el.animate && el.animate([{ boxShadow: '0 0 0 5px rgba(255,140,0,.9)' }, { boxShadow: '0 0 0 0 rgba(255,140,0,0)' }], { duration: 1500 });
+  return true;
+}
+const say = (txt) => new Promise((res) => {
+  $('dstatus').textContent = '🔊 ' + txt;
+  if (!('speechSynthesis' in window)) return res();
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.lang = 'hi-IN'; u.rate = 0.92;
+  const v = speechSynthesis.getVoices().find((x) => x.lang === 'hi-IN'); if (v) u.voice = v; u.onend = u.onerror = () => res(); speechSynthesis.speak(u);
+});
+
+async function runDemo(text) {
+  $('dstatus').textContent = '✨ Bol-Tantra offline engine is working...'; $('chips').innerHTML = '';
+  const { fields, rejected, ambiguous } = parseHinglish(text);
+  const done = Object.entries(fields).filter(([k, v]) => put(k, v)).map(([k]) => k);
+  const miss = missingRequired().map((el) => el.id || el.name);
+  $('out').textContent = JSON.stringify({ engine: 'offline-demo', heard: text, filled: fields, rejected, missing: miss }, null, 2);
+  const rej = Object.values(rejected)[0];
+  if (rej) return say(rej);
+  if (ambiguous) {
+    const d = new Date(), mon = new Date(d); mon.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+    for (let i = 0; i < 7; i++) { const x = new Date(mon); x.setDate(mon.getDate() + i); const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+      b.textContent = x.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }); b.onclick = () => { put('apptDate', isoDay(Math.round((x - Date.now()) / 864e5) + 0)); $('chips').innerHTML = ''; }; $('chips').appendChild(b); }
+    return say('Agla hafta yani kaunsi tarikh? Monday ya Tuesday?');
+  }
+  const who = state.patientName ? state.patientName.split(' ')[0] + ' ji' : 'Ji';
+  if (miss.length) return say(`${who}, ${ASK[miss[0]] || miss[0]} bataiye.`);
+  const parts = Object.keys(state).filter((k) => FIELD_HI[k] && state[k]).map((k) => FIELD_HI[k]);
+  await say(`${who}, maine aapka ${parts.length > 1 ? parts.slice(0, -1).join(', ') + ' aur ' + parts.at(-1) : parts[0]} bhar diya hai.`);
+  if (state.mobile) await say('Aapka mobile number ' + state.mobile.split('').join(' ') + ' hai.');
+  await say("Sahi hai toh 'Submit' click karein.");
+}
+
+$('go').onclick = () => { const v = $('say').value.trim(); if (v) runDemo(v); };
+$('say').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('go').click(); });
+$('mic').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return ($('dstatus').textContent = 'Is browser me mic support nahi hai (Chrome/Edge use karein). Neeche text likhein.');
+  const r = new SR(); r.lang = 'hi-IN'; r.interimResults = true; let heard = '';
+  r.onresult = (e) => { heard = [...e.results].map((x) => x[0].transcript).join(' '); $('say').value = heard; };
+  r.onerror = (e) => { $('dstatus').textContent = e.error === 'not-allowed' ? '🎤 Mic ki permission dein (🔒 → Microphone → Allow).' : 'Mic error: ' + e.error; };
+  r.onend = () => { $('mic').classList.remove('rec'); if (heard.trim()) runDemo(heard); };
+  $('mic').classList.add('rec'); $('dstatus').textContent = '🎙️ Boliye, main sun raha hoon...'; r.start();
+};
+[['Mera naam Rahul... nahi, Ramesh Kumar likho, umar 25, mobile nau aath saat chhe paanch chaar teen do ek shunya, bukhar hai, kal subah', 'Hinglish + correction'],
+ ['Mera naam Sunita Devi umar 38 mahila sir dard agle hafte peer ko', 'Weekday'], ['bas mobile number likh do 9876543210', 'Partial'], ['Mera naam Amit mobile 12345', 'Bad mobile (rejected)']]
+  .forEach(([s, l]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = '▶ ' + l; b.onclick = () => { $('say').value = s; runDemo(s); }; $('samples').appendChild(b); });
+
+/* ===================== Extension detection (content.js sets data attributes on <html>) ===================== */
+const t0 = Date.now(); let mode = '';
+function detect() {
+  const d = document.documentElement.dataset;
+  const m = d.boltantra ? (d.boltantraKey === 'set' ? 'ok' : 'nokey') : (Date.now() - t0 < 1800 ? 'checking' : 'demo');
+  if (m === mode) return; mode = m;
+  const b = $('banner'), tx = $('bn-text'); b.className = 'card';
+  $('demo').hidden = m !== 'demo';
+  if (m === 'checking') tx.textContent = 'Extension check ho rahi hai…';
+  else if (m === 'demo') tx.textContent = 'Extension detect nahi hui. Neeche "Offline Demo Engine" se bina install kiye voice-to-form try karein, ya extension download karein.';
+  else if (m === 'nokey') { b.classList.add('warn'); tx.textContent = '⚠️ Please set your Gemini Key in the settings (basic offline mode chal raha hai)'; }
+  else { b.classList.add('ok'); tx.textContent = '✅ Extension active aur Gemini key set hai. Mic 🎤 dabaiye aur boliye.'; }
+}
+setInterval(detect, 700); detect();
 </script>
 </body>
 </html>
