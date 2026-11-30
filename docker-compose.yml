@@ -1,6 +1,10 @@
+name: bol-tantra
 services:
-  bol-tantra:
-    build: .
+  web:
+    build:
+      context: .
+    image: bol-tantra:latest
+    container_name: bol-tantra
     ports:
       - "3000:80"
     restart: unless-stopped
