@@ -33,6 +33,8 @@
   fieldset { border:0; padding:0; margin:0; } .radios { display:flex; gap:16px; flex-wrap:wrap; } .radios label,.check label { font-weight:400; display:flex; gap:6px; align-items:center; }
   button.submit { width:100%; padding:14px; border:0; border-radius:10px; background:var(--navy); color:#fff; font-size:1rem; font-weight:600; cursor:pointer; } button.submit:hover { background:var(--navy2); }
   pre { background:#0f172a; color:#a7f3d0; padding:12px; border-radius:8px; font-size:.75rem; overflow:auto; max-height:230px; margin:0; white-space:pre-wrap; }
+  #liveState { border: 2px solid transparent; }
+  #liveState.debug-flash { border-color: #22c55e; }
   #done { display:none; background:#f0fdf4; border:2px solid var(--green); } #done.on { display:block; }
   /* demo (no-extension) voice panel */
   #demo { border:2px dashed var(--saffron); background:#fffbf5; } #demo[hidden] { display:none; }
@@ -115,7 +117,7 @@
   </form>
 
   <section class="card" id="done"><h2>✅ Appointment Booked</h2><pre id="receipt"></pre></section>
-  <section class="card"><h2>Live form state</h2><p class="hint">Framework-style state updated only through <code>input</code>/<code>change</code> events, to prove synthetic events work.</p><pre id="liveState">{}</pre></section>
+  <section class="card"><h2>Live form state</h2><p class="hint">Shows the latest extension payload after a voice fill. Manual edits show the current form state.</p><pre id="liveState" data-bol-tantra-debug>{}</pre></section>
 </main>
 <footer>Jan Seva Kendra is a fictional demo portal built to showcase Bol-Tantra · #build4bharat · No data leaves your browser from this page.</footer>
 
@@ -138,14 +140,9 @@ form.addEventListener('submit', (e) => {
   const d = document.getElementById('done'); d.classList.add('on'); d.scrollIntoView({ behavior: 'smooth' });
 });
 
-/* ===================== Text size + download fallback ===================== */
+/* ===================== Text size ===================== */
 const setFs = (px) => document.documentElement.style.setProperty('--fs', px + 'px');
 fs0.onclick = () => setFs(16); document.getElementById('fs-').onclick = () => setFs(14); fs1.onclick = () => setFs(19);
-// If the zip is missing (e.g. static host without the Docker build step), send visitors to the source repo instead.
-const REPO_URL = 'https://github.com/CODERUDRA-X/Bol-Tantra'; // TODO: replace with the exact repo URL
-fetch('./bol-tantra-extension.zip', { method: 'HEAD' }).then((r) => { if (!r.ok) throw 0; })
-  .catch(() => { const a = document.getElementById('dl'); a.href = REPO_URL; a.removeAttribute('download'); a.target = '_blank'; a.textContent = '📥 Get Extension (GitHub)'; });
-
 /*PARSER_START*/
 /* ===================== Offline Hinglish parser (simplified port of background.js offlineParse) ===================== */
 const DW = { shunya: 0, zero: 0, 'शून्य': 0, ek: 1, 'एक': 1, do: 2, 'दो': 2, teen: 3, 'तीन': 3, char: 4, chaar: 4, 'चार': 4, paanch: 5, panch: 5, 'पांच': 5, 'पाँच': 5,
@@ -259,6 +256,25 @@ function detect() {
   else { b.classList.add('ok'); tx.textContent = '✅ Extension active aur Gemini key set hai. Mic 🎤 dabaiye aur boliye.'; }
 }
 setInterval(detect, 700); detect();
+</script>
+<script>
+{
+  const box = document.getElementById('liveState');
+  let flashTimer;
+
+  window.addEventListener('message', (event) => {
+    if (event.source !== window || event.origin !== location.origin) return;
+    const message = event.data;
+    if (message?.type !== 'BOL_TANTRA_DEBUG') return;
+    const fields = message.payload;
+    if (!fields || typeof fields !== 'object' || Array.isArray(fields)) return;
+
+    box.textContent = JSON.stringify(fields, null, 2);
+    box.classList.add('debug-flash');
+    clearTimeout(flashTimer);
+    flashTimer = setTimeout(() => box.classList.remove('debug-flash'), 700);
+  });
+}
 </script>
 </body>
 </html>

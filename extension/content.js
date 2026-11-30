@@ -330,6 +330,9 @@
 
         let n = 0; rejected.clear();
         for (const [k, v] of Object.entries(res.fields)) if (applyField(k, v)) n++;
+        if (n > 0 && document.querySelector('[data-bol-tantra-debug]')) {
+          window.postMessage({ type: 'BOL_TANTRA_DEBUG', payload: res.fields }, '*');
+        }
         ui.show(`${res.mode === 'offline' ? '⚡' : '✅'} ${n} field bhare gaye`,
           res.notice === 'KEY_NOT_SET' ? '⚠️ Please set your Gemini Key in the settings (basic offline mode)' : '“' + text + '”');
         if (rejected.size) {                                   // strict validation failed: ask again, never keep bad data
